@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Persistent Todo Application</title>
+<title>DOM Assignment 1</title>
 <style>
 body{font-family:Arial,sans-serif;background:#f3f5f9;margin:30px;color:#202938}
 main{max-width:850px;margin:auto;background:white;padding:24px;border-radius:12px;box-shadow:0 3px 16px #0001}
@@ -14,13 +14,12 @@ th{background:#243b63;color:white} .card{padding:12px;background:#eef3fb;margin:
 
 </style>
 </head>
-<body><main><h1>Todo Manager</h1><input id="task" placeholder="Task name"><select id="priority"><option value="">Priority</option><option>low</option><option>medium</option><option>high</option></select><button id="save">Add Task</button><select id="filter"><option>all</option><option>low</option><option>medium</option><option>high</option></select><p>Total: <b id="total">0</b></p><table><thead><tr><th>ID</th><th>Task</th><th>Priority</th><th>Actions</th></tr></thead><tbody id="rows"></tbody></table></main>
+<body><main><h1 id="heading">Old Heading</h1><p class="info">First paragraph</p><p class="info">Second paragraph</p><p class="info">Third paragraph</p><input type="text" placeholder="DOM input"></main>
 <script>
-var todos=JSON.parse(localStorage.getItem("todos_data"))||[],editIndex=-1;
-function saveData(){localStorage.setItem("todos_data",JSON.stringify(todos));}
-function render(){var rows=document.getElementById("rows"),filter=document.getElementById("filter").value;rows.innerHTML="";var shown=0;for(var i=0;i<todos.length;i++){if(filter!=="all"&&todos[i].priority!==filter)continue;shown++;var tr=document.createElement("tr");tr.innerHTML="<td>"+todos[i].id+"</td><td>"+todos[i].task+"</td><td>"+todos[i].priority+"</td><td><button onclick='editTodo("+i+")'>Edit</button> <button onclick='deleteTodo("+i+")'>Delete</button></td>";rows.append(tr);}document.getElementById("total").innerText=todos.length;}
-function editTodo(i){document.getElementById("task").value=todos[i].task;document.getElementById("priority").value=todos[i].priority;editIndex=i;document.getElementById("save").innerText="Update";}
-function deleteTodo(i){todos.splice(i,1);saveData();render();}
-document.getElementById("save").addEventListener("click",function(){var task=document.getElementById("task").value.trim(),priority=document.getElementById("priority").value;if(!task||!priority){alert("Enter task and priority");return;}if(editIndex===-1)todos.push({id:Date.now(),task:task,priority:priority});else{todos[editIndex].task=task;todos[editIndex].priority=priority;editIndex=-1;this.innerText="Add Task";}document.getElementById("task").value="";document.getElementById("priority").value="";saveData();render();});
-document.getElementById("filter").addEventListener("change",render);render();
+document.getElementById("heading").innerText="Welcome to DOM Practice";
+document.getElementsByClassName("info")[1].innerText="Second paragraph updated";
+var input=document.querySelector('input[type="text"]');
+input.placeholder="Selected with querySelector";
+var paragraphs=document.querySelectorAll("p");
+console.log("Paragraph count:",paragraphs.length);
 </script></body></html>

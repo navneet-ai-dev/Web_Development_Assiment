@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Product Inventory Stock Manager</title>
+<title>DOM Assignment 5</title>
 <style>
 body{font-family:Arial,sans-serif;background:#f3f5f9;margin:30px;color:#202938}
 main{max-width:850px;margin:auto;background:white;padding:24px;border-radius:12px;box-shadow:0 3px 16px #0001}
@@ -14,13 +14,7 @@ th{background:#243b63;color:white} .card{padding:12px;background:#eef3fb;margin:
 
 </style>
 </head>
-<body><main><h1>Product Inventory</h1><form id="form"><input id="name" placeholder="Product name" required><input id="price" type="number" min="0.01" placeholder="Unit price" required><input id="qty" type="number" min="0" step="1" placeholder="Stock quantity" required><button>Save Product</button></form><table><thead><tr><th>SKU</th><th>Product</th><th>Price</th><th>Quantity</th><th>Total Value</th><th>Status</th><th>Actions</th></tr></thead><tbody id="rows"></tbody></table><p>Total Inventory Valuation: ₹<b id="valuation">0</b></p><button id="clear">Clear All Storage</button></main>
+<body><main><h1>Student Registration</h1><form id="form"><input id="name" placeholder="Name"><input id="email" type="email" placeholder="Email"><input id="password" type="password" placeholder="Password"><select id="city"><option value="">Select city</option><option>Delhi</option><option>Noida</option><option>Agra</option><option>Jaipur</option></select><button>Register</button></form><div id="result"></div></main>
 <script>
-var products=JSON.parse(localStorage.getItem("store_inventory"))||[],editIndex=-1;
-function save(){localStorage.setItem("store_inventory",JSON.stringify(products));}
-function render(){var rows=document.getElementById("rows"),total=0;rows.innerHTML="";for(var i=0;i<products.length;i++){var p=products[i],value=p.price*p.qty;total+=value;var status=p.qty===0?"Out of Stock":p.qty<=5?"Low Stock":"In Stock";var tr=document.createElement("tr");tr.innerHTML="<td>"+p.id+"</td><td>"+p.name+"</td><td>₹"+p.price+"</td><td><button onclick='changeQty("+i+",-1)'>-</button> "+p.qty+" <button onclick='changeQty("+i+",1)'>+</button></td><td>₹"+value+"</td><td>"+status+"</td><td><button onclick='editProduct("+i+")'>Edit</button> <button onclick='deleteProduct("+i+")'>Delete</button></td>";rows.append(tr);}document.getElementById("valuation").innerText=total.toFixed(2);}
-function changeQty(i,n){products[i].qty=Math.max(0,products[i].qty+n);save();render();}
-function editProduct(i){var p=products[i];document.getElementById("name").value=p.name;document.getElementById("price").value=p.price;document.getElementById("qty").value=p.qty;editIndex=i;}
-function deleteProduct(i){products.splice(i,1);save();render();}
-document.getElementById("form").addEventListener("submit",function(e){e.preventDefault();var name=document.getElementById("name").value.trim(),price=Number(document.getElementById("price").value),qty=Number(document.getElementById("qty").value);if(!name||price<=0||qty<0||!Number.isInteger(qty)){alert("Enter valid product details");return;}var p={id:editIndex===-1?Date.now():products[editIndex].id,name:name,price:price,qty:qty};if(editIndex===-1)products.push(p);else{products[editIndex]=p;editIndex=-1;}save();render();this.reset();});document.getElementById("clear").addEventListener("click",function(){if(confirm("Clear all inventory?")){products=[];save();render();}});render();
+document.getElementById("form").addEventListener("submit",function(event){event.preventDefault();var student={studentName:document.getElementById("name").value.trim(),studentEmail:document.getElementById("email").value.trim(),studentPassword:document.getElementById("password").value,studentCity:document.getElementById("city").value};if(!student.studentName||!student.studentEmail||!student.studentPassword||!student.studentCity){alert("Please complete all fields");return;}var card=document.createElement("div");card.className="card";card.innerText="Name: "+student.studentName+" | Email: "+student.studentEmail+" | City: "+student.studentCity;document.getElementById("result").append(card);});
 </script></body></html>

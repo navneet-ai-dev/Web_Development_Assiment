@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Student Marks Gradebook Manager</title>
+<title>DOM Assignment 2</title>
 <style>
 body{font-family:Arial,sans-serif;background:#f3f5f9;margin:30px;color:#202938}
 main{max-width:850px;margin:auto;background:white;padding:24px;border-radius:12px;box-shadow:0 3px 16px #0001}
@@ -14,13 +14,10 @@ th{background:#243b63;color:white} .card{padding:12px;background:#eef3fb;margin:
 
 </style>
 </head>
-<body><main><h1>Student Gradebook</h1><form id="form"><input id="name" placeholder="Student name" required><select id="subject"><option>HTML & CSS</option><option>JavaScript</option><option>React</option></select><input id="marks" type="number" min="0" max="100" placeholder="Marks" required><button>Save Student</button></form><p>Total Students: <b id="total"></b> | Class Average: <b id="average"></b></p><table><thead><tr><th>Roll ID</th><th>Name</th><th>Subject</th><th>Marks</th><th>Grade</th><th>Actions</th></tr></thead><tbody id="rows"></tbody></table></main>
+<body><main><h1>Paragraph Styling</h1><p>Paragraph one</p><p>Paragraph two</p><p>Paragraph three</p><p>Paragraph four</p><p>Paragraph five</p><button id="highlight">Highlight All</button><button id="increase">Increase Text Size</button><button id="reset">Reset Style</button></main>
 <script>
-var students=JSON.parse(localStorage.getItem("student_gradebook"))||[],editIndex=-1;
-function grade(m){if(m>=80)return "A";if(m>=60)return "B";if(m>=40)return "C";return "Fail";}
-function save(){localStorage.setItem("student_gradebook",JSON.stringify(students));}
-function render(){var rows=document.getElementById("rows"),sum=0;rows.innerHTML="";for(var i=0;i<students.length;i++){var s=students[i];sum+=s.marks;var tr=document.createElement("tr");tr.innerHTML="<td>"+s.id+"</td><td>"+s.name+"</td><td>"+s.subject+"</td><td>"+s.marks+"</td><td>"+s.grade+"</td><td><button onclick='editStudent("+i+")'>Edit</button> <button onclick='deleteStudent("+i+")'>Delete</button></td>";rows.append(tr);}document.getElementById("total").innerText=students.length;document.getElementById("average").innerText=students.length?(sum/students.length).toFixed(2):0;}
-function editStudent(i){var s=students[i];document.getElementById("name").value=s.name;document.getElementById("subject").value=s.subject;document.getElementById("marks").value=s.marks;editIndex=i;}
-function deleteStudent(i){students.splice(i,1);save();render();}
-document.getElementById("form").addEventListener("submit",function(e){e.preventDefault();var name=document.getElementById("name").value.trim(),marks=Number(document.getElementById("marks").value);if(!name||marks<0||marks>100||!Number.isInteger(marks)){alert("Enter valid name and marks 0-100");return;}var s={id:editIndex===-1?Date.now():students[editIndex].id,name:name,subject:document.getElementById("subject").value,marks:marks,grade:grade(marks)};if(editIndex===-1)students.push(s);else{students[editIndex]=s;editIndex=-1;}save();render();this.reset();});render();
+var paragraphs=document.querySelectorAll("p");
+document.getElementById("highlight").addEventListener("click",function(){for(var i=0;i<paragraphs.length;i++)paragraphs[i].style.background="#fff2a8";});
+document.getElementById("increase").addEventListener("click",function(){for(var i=0;i<paragraphs.length;i++)paragraphs[i].style.fontSize="22px";});
+document.getElementById("reset").addEventListener("click",function(){for(var i=0;i<paragraphs.length;i++){paragraphs[i].style.background="";paragraphs[i].style.fontSize="";}});
 </script></body></html>

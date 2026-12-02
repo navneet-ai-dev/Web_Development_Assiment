@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Contact Book Live Search Directory</title>
+<title>DOM Assignment 4</title>
 <style>
 body{font-family:Arial,sans-serif;background:#f3f5f9;margin:30px;color:#202938}
 main{max-width:850px;margin:auto;background:white;padding:24px;border-radius:12px;box-shadow:0 3px 16px #0001}
@@ -14,12 +14,7 @@ th{background:#243b63;color:white} .card{padding:12px;background:#eef3fb;margin:
 
 </style>
 </head>
-<body><main><h1>Contact Directory</h1><form id="form"><input id="name" placeholder="Full name" required><input id="phone" type="tel" placeholder="10 digit phone" required><select id="tag"><option>Family</option><option>Friend</option><option>Work</option></select><button>Save Contact</button></form><input id="search" placeholder="Search name or phone"><table><thead><tr><th>#</th><th>Name</th><th>Phone</th><th>Tag</th><th>Actions</th></tr></thead><tbody id="rows"></tbody></table></main>
+<body><main><h1>Live Name Preview</h1><input id="name" placeholder="Enter your name"><button id="show">Show Preview</button><div id="result"></div></main>
 <script>
-var contacts=JSON.parse(localStorage.getItem("contacts_directory"))||[],editIndex=-1;
-function save(){localStorage.setItem("contacts_directory",JSON.stringify(contacts));}
-function render(){var rows=document.getElementById("rows"),term=document.getElementById("search").value.toLowerCase();rows.innerHTML="";var count=0;for(var i=0;i<contacts.length;i++){var c=contacts[i];if(c.name.toLowerCase().indexOf(term)===-1&&c.phone.indexOf(term)===-1)continue;count++;var tr=document.createElement("tr");tr.innerHTML="<td>"+count+"</td><td>"+c.name+"</td><td>"+c.phone+"</td><td>"+c.tag+"</td><td><button onclick='editContact("+i+")'>Edit</button> <button onclick='deleteContact("+i+")'>Delete</button></td>";rows.append(tr);}if(!count)rows.innerHTML="<tr><td colspan='5'>No matching contacts found.</td></tr>";}
-function editContact(i){var c=contacts[i];document.getElementById("name").value=c.name;document.getElementById("phone").value=c.phone;document.getElementById("tag").value=c.tag;editIndex=i;}
-function deleteContact(i){contacts.splice(i,1);save();render();}
-document.getElementById("form").addEventListener("submit",function(e){e.preventDefault();var name=document.getElementById("name").value.trim(),phone=document.getElementById("phone").value.trim();if(!name||phone.length!==10||isNaN(phone)){alert("Enter a name and 10 digit phone");return;}for(var i=0;i<contacts.length;i++)if(i!==editIndex&&contacts[i].phone===phone){alert("Phone number already exists!");return;}var c={name:name,phone:phone,tag:document.getElementById("tag").value};if(editIndex===-1)contacts.push(c);else{contacts[editIndex]=c;editIndex=-1;}save();render();this.reset();});document.getElementById("search").addEventListener("input",render);render();
+document.getElementById("show").addEventListener("click",function(){var name=document.getElementById("name").value.trim();if(!name){alert("Please enter your name");return;}var h=document.createElement("h2");h.innerText="Hello, "+name+"!";document.getElementById("result").append(h);});
 </script></body></html>
