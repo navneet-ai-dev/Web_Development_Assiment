@@ -1,5 +1,3 @@
-var totalSeconds=367;
-var minutes=Math.floor(totalSeconds/60);
-var seconds=totalSeconds%60;
-console.log("Minutes:",minutes);
-console.log("Remaining Seconds:",seconds);
+var orderAmount=650, isPremiumMember=true;
+if(orderAmount>=1000 || isPremiumMember) console.log("Free Delivery");
+else console.log("Delivery Charges Apply");

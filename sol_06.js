@@ -1,3 +1,4 @@
-var celsius=30;
-var fahrenheit=(celsius*9/5)+32;
-console.log("Temperature in Fahrenheit:",fahrenheit);
+var enteredUsername="student", enteredPassword="hello123";
+var savedUsername="student", savedPassword="hello123";
+if(enteredUsername===savedUsername && enteredPassword===savedPassword) console.log("Login Successful");
+else console.log("Invalid Username or Password");

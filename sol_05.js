@@ -1,3 +1,2 @@
-var distanceKm=4.5;
-console.log("Distance in Metres:",distanceKm*1000);
-console.log("Distance in Centimetres:",distanceKm*100000);
+var purchaseAmount=2500;
+if(purchaseAmount>=2000) console.log("Discount Applicable"); else console.log("No Discount");

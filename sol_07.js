@@ -1,6 +1,3 @@
-var ticketPrice=180, ticketsSold=8, discountPerTicket=20;
-var collection=ticketPrice*ticketsSold;
-var discount=discountPerTicket*ticketsSold;
-console.log("Collection Before Discount:",collection);
-console.log("Total Discount:",discount);
-console.log("Final Collection:",collection-discount);
+var marks=88, attendance=92;
+if(marks>=85 && attendance>=90) console.log("Eligible for Scholarship");
+else console.log("Not Eligible for Scholarship");

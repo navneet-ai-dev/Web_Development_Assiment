@@ -1,2 +1,2 @@
-var dailyWage=650, workingDays=24;
-console.log("Monthly Salary:",dailyWage*workingDays);
+var marks=56;
+if(marks>=40) console.log("Pass"); else console.log("Fail");

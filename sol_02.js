@@ -1,6 +1,4 @@
-var notebookPrice=45, penPrice=10, notebookQuantity=3, penQuantity=2;
-var notebookCost=notebookPrice*notebookQuantity;
-var penCost=penPrice*penQuantity;
-console.log("Notebook Cost:",notebookCost);
-console.log("Pen Cost:",penCost);
-console.log("Total Bill:",notebookCost+penCost);
+var number=-8;
+if(number>0) console.log("Positive Number");
+else if(number<0) console.log("Negative Number");
+else console.log("Zero");

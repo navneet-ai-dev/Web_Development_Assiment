@@ -1,3 +1,2 @@
-var length=12, breadth=7;
-console.log("Area:",length*breadth);
-console.log("Perimeter:",2*(length+breadth));
+var number=17;
+if(number%2===0) console.log("Even Number"); else console.log("Odd Number");
