@@ -1,5 +1,2 @@
-var products=[{productId:1,productName:"Mouse",category:"Electronics",price:500,stock:5},{productId:2,productName:"Pen",category:"Stationery",price:20,stock:30},{productId:3,productName:"Bag",category:"Accessories",price:900,stock:8},{productId:4,productName:"Keyboard",category:"Electronics",price:1200,stock:12},{productId:5,productName:"Book",category:"Stationery",price:250,stock:4},{productId:6,productName:"Bottle",category:"Accessories",price:300,stock:15}];
-function lowStock(list){for(var i=0;i<list.length;i++)if(list[i].stock<10)console.log(list[i]);}
-function updatePrice(list,id,price){for(var i=0;i<list.length;i++)if(list[i].productId===id){list[i].price=price;return true;}return false;}
-function sellProduct(list,id,qty){for(var i=0;i<list.length;i++)if(list[i].productId===id){if(qty>list[i].stock)return false;list[i].stock-=qty;return true;}return false;}
-lowStock(products); updatePrice(products,1,550); console.log(sellProduct(products,2,3)?"Sale recorded":"Invalid sale"); console.log(products);
+function extractEmailDetails(email){ var at=email.indexOf("@"); return {username:email.substring(0,at),domain:email.substring(at+1)}; }
+console.log(extractEmailDetails("student@example.com"));

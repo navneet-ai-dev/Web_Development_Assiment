@@ -1,3 +1,3 @@
-var students=[{id:101,name:"Aarav",course:"CSE",marks:85},{id:102,name:"Riya",course:"AI",marks:91},{id:103,name:"Kabir",course:"IT",marks:76},{id:104,name:"Meera",course:"CSE",marks:68},{id:105,name:"Dev",course:"AI",marks:72}];
-function updateStudentMarks(list,id,newMarks){ for(var i=0;i<list.length;i++)if(list[i].id===id){list[i].marks=newMarks;return true;} return false; }
-console.log("Before:",students); console.log(updateStudentMarks(students,103,91)?"Updated":"Student not found"); console.log("After:",students); console.log(updateStudentMarks(students,999,50)?"Updated":"Student not found");
+function isPalindrome(text){ var clean=""; for(var i=0;i<text.length;i++) if(text[i]!==" ") clean+=text[i].toLowerCase();
+ for(var j=0;j<clean.length/2;j++) if(clean[j]!==clean[clean.length-1-j]) return false; return true; }
+console.log(isPalindrome("Never odd or even"));

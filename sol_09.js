@@ -1,3 +1,5 @@
-var cart=[{productId:1,productName:"Laptop",price:45000,quantity:1},{productId:2,productName:"Mouse",price:700,quantity:2},{productId:3,productName:"Keyboard",price:1500,quantity:1},{productId:4,productName:"Headphones",price:1200,quantity:1}];
-function calculateCart(items){var subtotal=0;for(var i=0;i<items.length;i++){items[i].amount=items[i].price*items[i].quantity;subtotal+=items[i].amount;}var discount=subtotal>=5000?subtotal*0.10:0;console.log(items);console.log("Subtotal:",subtotal,"Discount:",discount,"Final payable:",subtotal-discount);}
-calculateCart(cart);
+function checkPassword(password){ var upper=false,lower=false,digit=false,special=false,missing=[];
+ for(var i=0;i<password.length;i++){ var c=password.charCodeAt(i); if(c>=65&&c<=90)upper=true; else if(c>=97&&c<=122)lower=true; else if(c>=48&&c<=57)digit=true; else special=true; }
+ if(password.length<8)missing.push("at least 8 characters"); if(!upper)missing.push("one uppercase letter"); if(!lower)missing.push("one lowercase letter"); if(!digit)missing.push("one digit"); if(!special)missing.push("one special character");
+ return {result:missing.length===0?"Strong":"Weak",missing:missing}; }
+console.log(checkPassword("Hello123"));
