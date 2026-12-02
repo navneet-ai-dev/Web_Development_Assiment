@@ -1,2 +1,3 @@
-var age=20;
-if(age>=18) console.log("Eligible to Vote"); else console.log("Not Eligible to Vote");
+var target=5, consumed=2;
+while(consumed<target){ consumed++; console.log("Remaining:",target-consumed+1); }
+console.log("Target achieved! Total:",consumed,"glasses");

@@ -1,2 +1,3 @@
-var number=17;
-if(number%2===0) console.log("Even Number"); else console.log("Odd Number");
+var number=5;
+do { console.log(number); number--; } while(number>=1);
+console.log("Launch!");

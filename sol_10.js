@@ -1,3 +1,5 @@
-var age=28, experience=3, hasRelevantDegree=false;
-if((age>=21 && age<=35 && experience>=2) || hasRelevantDegree) console.log("Eligible for Interview");
-else console.log("Not Eligible for Interview");
+var start=2, end=4;
+for(var n=start;n<=end;n++){
+ console.log("Table of "+n);
+ for(var m=1;m<=5;m++) console.log(n+" x "+m+" = "+(n*m));
+}

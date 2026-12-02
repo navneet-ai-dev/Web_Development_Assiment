@@ -1,4 +1,3 @@
-var enteredUsername="student", enteredPassword="hello123";
-var savedUsername="student", savedPassword="hello123";
-if(enteredUsername===savedUsername && enteredPassword===savedPassword) console.log("Login Successful");
-else console.log("Invalid Username or Password");
+var n=10, sum=0;
+for(var i=1;i<=n;i++) sum+=i;
+console.log("Sum of first "+n+" natural numbers:",sum);

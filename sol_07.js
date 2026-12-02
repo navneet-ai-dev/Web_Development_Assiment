@@ -1,3 +1,4 @@
-var marks=88, attendance=92;
-if(marks>=85 && attendance>=90) console.log("Eligible for Scholarship");
-else console.log("Not Eligible for Scholarship");
+var start=4, end=16, count=0, even=[];
+for(var i=start;i<=end;i++){ if(i%2===0){ even.push(i); count++; } }
+console.log("Even numbers:",even.join(", "));
+console.log("Count:",count);
