@@ -1,5 +1,5 @@
-var marks=[78,85,92,67,88,74,95,81,69,90], total=0, highest=marks[0], lowest=marks[0];
-for(var i=0;i<marks.length;i++){ total+=marks[i]; if(marks[i]>highest)highest=marks[i]; if(marks[i]<lowest)lowest=marks[i]; }
-var average=total/marks.length, above=0;
-for(var i=0;i<marks.length;i++) if(marks[i]>average) above++;
-console.log("Total:",total,"Average:",average,"Highest:",highest,"Lowest:",lowest,"Above average:",above);
+var subject1=78, subject2=85, subject3=92;
+var total=subject1+subject2+subject3;
+var average=total/3;
+console.log("Total Marks:",total);
+console.log("Average Marks:",average);

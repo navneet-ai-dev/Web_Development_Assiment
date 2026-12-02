@@ -1,4 +1,3 @@
-var values=[10,20,30,40,50], k=2, rotated=[];
-k=k%values.length;
-for(var i=0;i<values.length;i++) rotated[(i+k)%values.length]=values[i];
-console.log(rotated);
+var celsius=30;
+var fahrenheit=(celsius*9/5)+32;
+console.log("Temperature in Fahrenheit:",fahrenheit);
